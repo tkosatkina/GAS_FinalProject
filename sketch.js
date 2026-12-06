@@ -44,6 +44,7 @@ function draw() {
   let frame = capture.get();
 
   // Apply any filters or effects to the frame here if needed
+  applyFilter(frame, gui.filterSelect.value());
   
   // Display the video frame in the center of the canvas
   image(frame, videoX, videoY, VIDEO_WIDTH, VIDEO_HEIGHT);

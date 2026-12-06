@@ -31,3 +31,15 @@ canvas {
   border-radius: 8px;
   border: 1px solid #cccccc;
 }
+
+#gui-panel select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #248590;
+  border-radius: 4px;
+}
+
+#gui-panel select:focus {
+  outline: 2px solid #248590;
+}
