@@ -17,4 +17,20 @@ function createGui() {
 
     // Default filter selection
     gui.filterSelect.selected('none');
+
+
+    // Image capture
+    createSpan('Press Spacebar to capture image').parent('capture-controls');
+
+    // Reset button
+    gui.resetButton = createButton('Reset').parent('reset-controls');
+    gui.resetButton.mousePressed(resetCapture);
+}
+
+// Function to reset the video filter and clear any drawings
+function resetCapture() {
+    
+    // Reset video filter
+    gui.filterSelect.selected('none');
+    
 }

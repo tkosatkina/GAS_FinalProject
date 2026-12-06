@@ -19,6 +19,7 @@ let canvas;
 let videoX = 0;
 let videoY = 0;
 let capture;
+let imageCount = 1;
 
 function setup() {
   container = document.getElementById('canvas-container');
@@ -64,3 +65,21 @@ function updateVideoPosition() {
   videoY = (height - VIDEO_HEIGHT) / 2;
 }
 
+// Function to handle key presses for capturing images
+function keyPressed(event) {
+  if (key === ' ' && !event.repeat) { // Spacebar pressed and not a repeat
+    saveImage();
+
+    // Prevent default action (like scrolling) when spacebar is pressed
+    return false;
+  }
+}
+
+// Function to save curent content of the video workspace to a local file
+function saveImage() {
+  let imageCapture = get(videoX, videoY, VIDEO_WIDTH, VIDEO_HEIGHT);
+
+  // Save as a png file
+  imageCapture.save('photobooth_capture_' + imageCount, 'png');
+  imageCount++;
+}

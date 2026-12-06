@@ -43,3 +43,13 @@ canvas {
 #gui-panel select:focus {
   outline: 2px solid #248590;
 }
+
+button {
+  padding: 10px 20px;
+  margin-top: 5px;
+  background-color: #248590;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
