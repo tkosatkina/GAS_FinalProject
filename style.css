@@ -6,3 +6,26 @@ html, body {
 canvas {
   display: block;
 }
+
+#app {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+#canvas-container {
+  flex: 1;
+  min-width: 0;
+}
+
+#gui-panel {
+  width: 300px;
+  flex-shrink: 0;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background-color: rgb(175, 217, 215);
+  padding: 15px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid #cccccc;
+}
