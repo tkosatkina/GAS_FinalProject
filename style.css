@@ -11,11 +11,13 @@ canvas {
   display: flex;
   align-items: flex-start;
   gap: 20px;
+  min-width: 960px;
 }
 
 #canvas-container {
   flex: 1;
-  min-width: 0;
+  min-width: 640px;
+  min-height: 480px;
 }
 
 #gui-panel {
