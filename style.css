@@ -6,3 +6,50 @@ html, body {
 canvas {
   display: block;
 }
+
+#app {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  min-width: 960px;
+}
+
+#canvas-container {
+  flex: 1;
+  min-width: 640px;
+  min-height: 480px;
+}
+
+#gui-panel {
+  width: 300px;
+  flex-shrink: 0;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background-color: rgb(175, 217, 215);
+  padding: 15px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid #cccccc;
+}
+
+#gui-panel select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #248590;
+  border-radius: 4px;
+}
+
+#gui-panel select:focus {
+  outline: 2px solid #248590;
+}
+
+button {
+  padding: 10px 20px;
+  margin-top: 5px;
+  background-color: #248590;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
