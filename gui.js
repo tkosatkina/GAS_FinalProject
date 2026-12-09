@@ -19,6 +19,7 @@ function createGui() {
     gui.filterSelect.selected('none');
     gui.filterSelect.style('margin-bottom', '15px');
 
+    // --- Drawing Tools (Rectangles & Ellipses) --- \\
     createP('<b>Drawing Tools</b>').parent(drawingControlsContainer);
     gui.toolSelect = createSelect().parent(drawingControlsContainer);
     gui.toolSelect.option('None Selected', 'none');
@@ -43,7 +44,9 @@ function createGui() {
     gui.thicknessSelect.option('10px Thick', '10');
     gui.thicknessSelect.selected('2');
 
+    // --- Drawing Stamps --- \\
     createP('<b>Stamps</b>').parent(drawingControlsContainer);
+    //===TODO: CHANGE STAMPS TO BE IMAGES INSTEAD OF SHAPES===\\
     let stampLabels = ['Red Block Stamp', 'Blue Block Stamp', 'Green Block Stamp', 'Yellow Block Stamp'];
     for (let i = 0; i < 4; i++){
         let btn = createButton(stampLabels[i]).parent(drawingControlsContainer);
@@ -53,9 +56,19 @@ function createGui() {
         btn.mousePressed(() => {
             currentTool = 'stamp';
             gui.toolSelect.selected('none');
-            selectedStampIndex = 1;
+            selectedStampIndex = i;
         });
     }
+    gui.deselectButton = createButton('Clear / Deselect Active Tool').parent(drawingControlsContainer);
+    gui.deselectButton.style('background-color', '#6c757d');
+    gui.deselectButton.style('color', 'white');
+    gui.deselectButton.style('width', '100%');
+    gui.deselectButton.style('margin-bottom', '15px');
+    gui.deselectButton.mousePressed(() => {
+        currentTool = 'none';
+        selectedStampIndex = -1;
+        gui.toolSelect.selected('none');
+    });
 
     // Image capture
     createP('<b>Capture Image</b>').parent(drawingControlsContainer);

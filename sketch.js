@@ -28,6 +28,16 @@ let drawingHistory = [];
 let isDrawingShape = false;
 let shapeStartX, shapeStartY;
 
+//=== TODO: ADD STAMP IMAGES & PRELOAD FUNCTION INSTEAD OF COLOURED SQUARES ===|
+// let stamps = [];                                                            |
+// function preload() {                                                        |
+//   stamps[0] = loadImage('<stamp file>');                                    |
+//   stamps[1] = loadImage('<stamp file>');                                    |
+//   stamps[2] = loadImage('<stamp file>');                                    |
+//   stamps[3] = loadImage('<stamp file>');                                    |
+// }                                                                           |
+//=============================================================================|
+
 function setup() {
   container = document.getElementById('canvas-container');
   
@@ -82,7 +92,8 @@ function draw() {
   if (currentTool === 'stamp' && selectedStampIndex !== -1 && isMouseOverVideo()){
     push();
     noStroke();
-    let stampColors = ['#ff4d4d', '#4da6ff', '#ffcc00'];
+    //=== TODO: THIS WILL BE REPLACED ONCE STAMP IMAGES ARE ADDED ===\\
+    let stampColors = ['#ff4d4d', '#4da6ff', '#5cd65c', '#ffcc00'];
     let chosenColor = color(stampColors[selectedStampIndex]);
     chosenColor.setAlpha(150);
     fill(chosenColor);
@@ -147,6 +158,17 @@ function updateVideoPosition() {
 
 // Function to handle key presses for capturing images
 function keyPressed(event) {
+
+  //--- Escape key to stop placing stamps ---\\
+  if (keyCode === ESCAPE){
+    currentTool = 'none';
+    selectedStampIndex = -1;
+    if (gui.toolSelect){
+      gui.toolSelect.selected('none');
+    }
+    return false;
+  }
+
   if (key === ' ' && !event.repeat) { // Spacebar pressed and not a repeat
     saveImage();
 
