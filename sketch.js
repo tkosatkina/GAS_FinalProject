@@ -21,6 +21,13 @@ let videoY = 0;
 let capture;
 let imageCount = 1;
 
+let currentTool = 'none';
+let selectedStampIndex = -1;
+let drawingHistory = [];
+
+let isDrawingShape = false;
+let shapeStartX, shapeStartY;
+
 function setup() {
   container = document.getElementById('canvas-container');
   
@@ -50,7 +57,80 @@ function draw() {
   // Display the video frame in the center of the canvas
   image(frame, videoX, videoY, VIDEO_WIDTH, VIDEO_HEIGHT);
 
+  push();
+  translate(videoX, videoY)
+
   // Display user drawings or other elements on top of the video frame here if needed
+  for (let item of drawingHistory){
+    renderHistoryItem(item);
+  }
+
+  if (isDrawingShape){
+    let previewItem = {
+      type: currentTool,
+      x1: shapeStartX,
+      y1: shapeStartY,
+      x2: mouseX - videoX,
+      y2: mouseY - videoY,
+      strokeColor: gui.strokePicker.value(),
+      fillColor: gui.fillPicker.value(),
+      weight: getThicknessValue()
+    };
+    renderHistoryItem(previewItem);
+  }
+
+  if (currentTool === 'stamp' && selectedStampIndex !== -1 && isMouseOverVideo()){
+    push();
+    noStroke();
+    let stampColors = ['#ff4d4d', '#4da6ff', '#ffcc00'];
+    let chosenColor = color(stampColors[selectedStampIndex]);
+    chosenColor.setAlpha(150);
+    fill(chosenColor);
+    rectMode(CENTER);
+    rect(mouseX - videoX, mouseY - videoY, 40, 40);
+    pop();
+  }
+  pop();
+}
+
+function mousePressed(){
+  if (isMouseOverVideo()){
+    let relativeX = mouseX - videoX;
+    let relativeY = mouseY - videoY;
+
+    if (currentTool === 'rect' || currentTool === 'ellipse'){
+      isDrawingShape = true;
+      shapeStartX = relativeX;
+      shapeStartY = relativeY;
+    }
+    else if (currentTool === 'stamp' && selectedStampIndex !== -1){
+      drawingHistory.push({
+        type: 'stamp',
+        imgIndex: selectedStampIndex,
+        x: relativeX,
+        y: relativeY
+      });
+    }
+  }
+}
+
+function mouseReleased(){
+  if (isDrawingShape) {
+    isDrawingShape = false;
+    let relativeX = mouseX - videoX;
+    let relativeY = mouseY - videoY;
+
+    drawingHistory.push({
+      type: currentTool,
+      x1: shapeStartX,
+      y1: shapeStartY,
+      x2: relativeX,
+      y2: relativeY,
+      strokeColor: gui.strokePicker.value(),
+      fillColor: gui.fillPicker.value(),
+      weight: getThicknessValue()
+    });
+  }
 }
 
 // Function to resize the canvas when the window is resized
@@ -75,6 +155,16 @@ function keyPressed(event) {
   }
 }
 
+function isMouseOverVideo(){
+  return mouseX >= videoX && mouseX <= videoX + VIDEO_WIDTH && mouseY >= videoY && mouseY <= videoY + VIDEO_HEIGHT;
+}
+
+function getThicknessValue(){
+  let val = gui.thicknessSelect.value();
+  if (val === 'none') return 0;
+  return int(val);
+}
+
 // Function to save curent content of the video workspace to a local file
 function saveImage() {
   let imageCapture = get(videoX, videoY, VIDEO_WIDTH, VIDEO_HEIGHT);
@@ -82,4 +172,41 @@ function saveImage() {
   // Save as a png file
   imageCapture.save('photobooth_capture_' + imageCount, 'png');
   imageCount++;
+}
+
+function renderHistoryItem(item){
+  push();
+  if (item.type === 'stamp'){
+    let stampColors = ['#ff4d4d', '#4da6ff', '#5cd65c', '#ffcc00'];
+    fill(stampColors[item.imgIndex]);
+    noStroke();
+    rectMode(CENTER);
+    rect(item.x, item.y, 40, 40);
+  }
+  else if (item.type === 'rect' || item.type === 'ellipse'){
+    if (item.weight === 0){
+      noStroke();
+    }
+    else{
+      stroke(item.strokeColor);
+      strokeWeight(item.weight);
+    }
+    fill(item.fillColor);
+
+    let x = min(item.x1, item.x2);
+    let y = min(item.y1, item.y2);
+    let w = max(1, abs(item.x2 - item.x1));
+    let h = max(1, abs(item.y2 - item.y1));
+    
+    rectMode(CORNER);
+    ellipseMode(CORNER);
+
+    if (item.type === 'rect'){
+      rect(x, y, w, h);
+    }
+    else{
+      ellipse(x, y, w, h);
+    }
+  }
+  pop();
 }
