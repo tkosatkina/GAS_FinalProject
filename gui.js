@@ -46,8 +46,7 @@ function createGui() {
 
     // --- Drawing Stamps --- \\
     createP('<b>Stamps</b>').parent(drawingControlsContainer);
-    //===TODO: CHANGE STAMPS TO BE IMAGES INSTEAD OF SHAPES===\\
-    let stampLabels = ['Red Block Stamp', 'Blue Block Stamp', 'Green Block Stamp', 'Yellow Block Stamp'];
+    let stampLabels = ['Dinosaur Magician', 'Baby Squid', 'Cool Dog', 'Spooked Fox'];
     for (let i = 0; i < 4; i++){
         let btn = createButton(stampLabels[i]).parent(drawingControlsContainer);
         btn.style('margin-bottom', '5px');
