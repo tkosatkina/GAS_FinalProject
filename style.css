@@ -26,22 +26,49 @@ canvas {
   max-height: calc(100vh - 40px);
   overflow-y: auto;
   background-color: rgb(175, 217, 215);
-  padding: 15px;
+  padding: 12px;
   box-sizing: border-box;
   border-radius: 8px;
   border: 1px solid #cccccc;
+
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+#gui-panel p {
+  margin-top: 6px !important;
+  margin-bottom: 2px !important;
 }
 
 #gui-panel select {
   width: 100%;
-  padding: 8px;
-  margin-top: 5px;
+  padding: 5px !important;
+  margin-top: 2px !important;
+  margin-bottom: 4px !important;
   border: 1px solid #248590;
   border-radius: 4px;
 }
 
 #gui-panel select:focus {
   outline: 2px solid #248590;
+}
+
+#gui-panel button{
+  padding: 6px 12px !important;
+  margin-top: 2px !important;
+  margin-bottom: 2px !important;
+  background-color: #248590;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#gui-panel input[type="color"]{
+  height: 25px !important;
+  padding: 2px !important;
+  margin-top: 2px !important;
+  margin-bottom: 4px !important;
 }
 
 button {
