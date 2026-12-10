@@ -28,15 +28,17 @@ let drawingHistory = [];
 let isDrawingShape = false;
 let shapeStartX, shapeStartY;
 
-//=== TODO: ADD STAMP IMAGES & PRELOAD FUNCTION INSTEAD OF COLOURED SQUARES ===|
-// let stamps = [];                                                            |
-// function preload() {                                                        |
-//   stamps[0] = loadImage('<stamp file>');                                    |
-//   stamps[1] = loadImage('<stamp file>');                                    |
-//   stamps[2] = loadImage('<stamp file>');                                    |
-//   stamps[3] = loadImage('<stamp file>');                                    |
-// }                                                                           |
-//=============================================================================|
+let stamps = [];   
+
+function preload() 
+{
+  stamps[0] = loadImage('libraries/images/dinosaur_magician.png');       
+  stamps[1] = loadImage('libraries/images/squid.png'); 
+  stamps[2] = loadImage('libraries/images/cool_dog.png');
+  stamps[3] = loadImage('libraries/images/spooked_fox.png');
+}
+
+
 
 function setup() {
   container = document.getElementById('canvas-container');
@@ -89,16 +91,11 @@ function draw() {
     renderHistoryItem(previewItem);
   }
 
-  if (currentTool === 'stamp' && selectedStampIndex !== -1 && isMouseOverVideo()){
+  // Display the selected stamp at the mouse position if the stamp tool is active
+  if (currentTool === 'stamp' && selectedStampIndex !== -1 && stamps[selectedStampIndex] && isMouseOverVideo()){
     push();
-    noStroke();
-    //=== TODO: THIS WILL BE REPLACED ONCE STAMP IMAGES ARE ADDED ===\\
-    let stampColors = ['#ff4d4d', '#4da6ff', '#5cd65c', '#ffcc00'];
-    let chosenColor = color(stampColors[selectedStampIndex]);
-    chosenColor.setAlpha(150);
-    fill(chosenColor);
-    rectMode(CENTER);
-    rect(mouseX - videoX, mouseY - videoY, 40, 40);
+    imageMode(CENTER);
+    image(stamps[selectedStampIndex], mouseX - videoX, mouseY - videoY, 100, 100);
     pop();
   }
   pop();
@@ -199,11 +196,10 @@ function saveImage() {
 function renderHistoryItem(item){
   push();
   if (item.type === 'stamp'){
-    let stampColors = ['#ff4d4d', '#4da6ff', '#5cd65c', '#ffcc00'];
-    fill(stampColors[item.imgIndex]);
-    noStroke();
-    rectMode(CENTER);
-    rect(item.x, item.y, 40, 40);
+    if (stamps[item.imgIndex]){
+      imageMode(CENTER);
+      image(stamps[item.imgIndex], item.x, item.y, 100, 100);
+    }
   }
   else if (item.type === 'rect' || item.type === 'ellipse'){
     if (item.weight === 0){
