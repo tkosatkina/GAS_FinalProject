@@ -6,7 +6,7 @@ let gui = {};
  */
 function createGui() {
     let drawingControlsContainer = select('#gui-panel');
-    
+
     // Filters controls
     createP('<b>Filters</b>').parent(drawingControlsContainer);
     createSpan('Select filter: ').parent(drawingControlsContainer);
@@ -28,11 +28,13 @@ function createGui() {
     gui.toolSelect.changed(() => {
         currentTool = gui.toolSelect.value();
         if (currentTool !== 'stamp') selectedStampIndex = -1;
+
+        updateSelectedStamp();
     });
 
     createP('Border Line Colour:').parent(drawingControlsContainer);
     gui.strokePicker = createColorPicker('#000000').parent(drawingControlsContainer);
-    
+
     createP('Shape Fill Colour:').parent(drawingControlsContainer);
     gui.fillPicker = createColorPicker('#ffffff').parent(drawingControlsContainer);
 
@@ -47,7 +49,10 @@ function createGui() {
     // --- Drawing Stamps --- \\
     createP('<b>Stamps</b>').parent(drawingControlsContainer);
     let stampLabels = ['Dinosaur Magician', 'Baby Squid', 'Cool Dog', 'Spooked Fox'];
-    for (let i = 0; i < 4; i++){
+
+    gui.stampBtns = [];
+
+    for (let i = 0; i < stampLabels.length; i++) {
         let btn = createButton(stampLabels[i]).parent(drawingControlsContainer);
         btn.style('margin-bottom', '5px');
         btn.style('display', 'block');
@@ -56,7 +61,18 @@ function createGui() {
             currentTool = 'stamp';
             gui.toolSelect.selected('none');
             selectedStampIndex = i;
+
+            updateSelectedStamp();
         });
+
+        // Stamp img on btn
+        let stampImg = createImg(stampPaths[i], '');
+        stampImg.parent(btn);
+        stampImg.size(40, 40);
+        stampImg.style('vertical-align', 'middle');
+        stampImg.style('margin-left', '10px');
+
+        gui.stampBtns.push(btn);
     }
     gui.deselectButton = createButton('Clear / Deselect Active Tool').parent(drawingControlsContainer);
     gui.deselectButton.style('background-color', '#6c757d');
@@ -67,6 +83,8 @@ function createGui() {
         currentTool = 'none';
         selectedStampIndex = -1;
         gui.toolSelect.selected('none');
+
+        updateSelectedStamp();
     });
 
     // Image capture
@@ -79,9 +97,21 @@ function createGui() {
     gui.resetButton.mousePressed(resetCapture);
 }
 
+// Function to update the highlighted stamp btn
+function updateSelectedStamp() {
+    for (let i = 0; i < gui.stampBtns.length; i++) {
+        if (i === selectedStampIndex) {
+            gui.stampBtns[i].addClass('selected-stamp');
+        }
+        else {
+            gui.stampBtns[i].removeClass('selected-stamp');
+        }
+    }
+}
+
 // Function to reset the video filter and clear any drawings
 function resetCapture() {
-    
+
     // Reset video filter
     gui.filterSelect.selected('none');
 
@@ -89,5 +119,6 @@ function resetCapture() {
     currentTool = 'none';
     selectedStampIndex = -1;
     gui.toolSelect.selected('none');
-    
+
+    updateSelectedStamp();
 }
