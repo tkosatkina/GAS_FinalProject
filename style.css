@@ -80,3 +80,8 @@ button {
   border-radius: 4px;
   cursor: pointer;
 }
+
+#gui-panel button.selected-stamp {
+    background-color: #185961;
+    outline: 3px solid #ffcc00;
+}

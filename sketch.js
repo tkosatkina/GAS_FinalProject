@@ -12,6 +12,12 @@
 // Constants
 const VIDEO_WIDTH = 640; // Width of the video feed in pixels
 const VIDEO_HEIGHT = 480; // Height of the video feed in pixels
+const stampPaths = [
+  'libraries/images/dinosaur_magician.png',       
+  'libraries/images/squid.png',
+  'libraries/images/cool_dog.png',
+  'libraries/images/spooked_fox.png'
+];
 
 // Variables
 let container;
@@ -32,10 +38,10 @@ let stamps = [];
 
 function preload() 
 {
-  stamps[0] = loadImage('libraries/images/dinosaur_magician.png');       
-  stamps[1] = loadImage('libraries/images/squid.png'); 
-  stamps[2] = loadImage('libraries/images/cool_dog.png');
-  stamps[3] = loadImage('libraries/images/spooked_fox.png');
+  // Load stamp images
+  for (let i = 0; i < stampPaths.length; i++) {
+    stamps[i] = loadImage(stampPaths[i]);
+  }
 }
 
 
@@ -72,6 +78,12 @@ function draw() {
   push();
   translate(videoX, videoY)
 
+  // Restrict drawing to the video area
+  drawingContext.save();
+  drawingContext.beginPath();
+  drawingContext.rect(0, 0, VIDEO_WIDTH, VIDEO_HEIGHT);
+  drawingContext.clip();
+
   // Display user drawings or other elements on top of the video frame here if needed
   for (let item of drawingHistory){
     renderHistoryItem(item);
@@ -98,6 +110,8 @@ function draw() {
     image(stamps[selectedStampIndex], mouseX - videoX, mouseY - videoY, 100, 100);
     pop();
   }
+
+  drawingContext.restore(); // Remove clipping restriction
   pop();
 }
 
@@ -163,6 +177,9 @@ function keyPressed(event) {
     if (gui.toolSelect){
       gui.toolSelect.selected('none');
     }
+
+    updateSelectedStamp(); // Update selected stamp
+
     return false;
   }
 
